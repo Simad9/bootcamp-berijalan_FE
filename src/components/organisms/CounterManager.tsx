@@ -10,6 +10,9 @@ import Card from "../atoms/Card";
 import CounterCard from "../molecules/CounterCard";
 import CounterForm from "../molecules/CounterForm";
 
+// Wrapper
+import { useCreateCounter } from "@/services/counter/wrapper.service";
+
 interface CounterManagerProps {
   className?: string;
 }
@@ -18,6 +21,10 @@ const CounterManager: React.FC<CounterManagerProps> = ({ className }) => {
   const [isAddingCounter, setIsAddingCounter] = useState(false);
   const [editingCounter, setEditingCounter] = useState<ICounter | null>(null);
   const [selectedCounter, setSelectedCounter] = useState<ICounter | null>(null);
+
+  // Panggil hook mutasi
+  const {mutateAsync: createCounter, isPending: isCreating} = useCreateCounter();
+  const queryClient = useQueryClient();
 
   const counters: ICounter[] = [];
 

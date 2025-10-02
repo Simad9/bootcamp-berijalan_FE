@@ -6,14 +6,6 @@ export type EQueueStatus =
   | "RELEASED"
   | "RESET";
 
-export interface ICurrentQueuesResponse {
-  id: number;
-  isActive: boolean;
-  name: string;
-  currentQueue: number;
-  status: EQueueStatus;
-}
-
 export interface IQueue {
   id: number;
   queueNumber: string;

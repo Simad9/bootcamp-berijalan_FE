@@ -41,8 +41,7 @@ export const apiPostLogin = async (body: ILoginRequest) => {
 export const apiGetAllAdmins = async () => {
   try {
     const res = await satellite.get<APIBaseResponse<IAdmin[]>>(
-      `${API_BASE_PATH}/`,
-      
+      `${API_BASE_PATH}/`
     );
     return res.data;
   } catch (error) {
