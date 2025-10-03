@@ -18,7 +18,6 @@ import {
   useUpdateCounter,
 } from "@/services/counter/wrapper.service";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader } from "../atoms/Loader";
 
 interface CounterManagerProps {
   className?: string;
@@ -116,7 +115,7 @@ const CounterManager: React.FC<CounterManagerProps> = ({ className }) => {
           <CounterForm
             counter={editingCounter || undefined}
             onSubmit={handleSubmit}
-            isLoading={isCreating}
+            isLoading={editingCounter ? isCreating : isUpdateing}
             isEditMode={!!editingCounter}
           />
           <div className="flex justify-end mt-4">

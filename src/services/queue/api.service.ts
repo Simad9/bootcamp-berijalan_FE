@@ -14,10 +14,10 @@ import {
   ISkipQueueRequest,
   ISkipQueueResponse,
 } from "@/interfaces/services/queue.interface";
-import { setToken } from "@/utils/cookie.util";
+// import { setToken } from "@/utils/cookie.util";
 import { errorMessage } from "@/utils/error.util";
-import { cookies } from "next/headers";
-import { redirect, RedirectType } from "next/navigation";
+// import { cookies } from "next/headers";
+// import { redirect, RedirectType } from "next/navigation";
 
 const API_BASE_PATH = "/api/v1/queues";
 
@@ -47,15 +47,22 @@ export const apiPostClaim = async () => {
 };
 
 // `/release` = post
-export const apiPostRelease = async () => {
+export const apiPostRelease = async (data: IReleaseQueueRequest) => {
   try {
     const res = await satellite.post<APIBaseResponse<IReleaseQueueRequest>>(
-      `${API_BASE_PATH}/release`
+      `${API_BASE_PATH}/release`,
+      data
     );
+
+//     const res = await satellite.post<APIBaseResponse<{ success: boolean }>>(
+//       `${API_BASE_PATH}/release`,
+//       data
+//     );
 
     return res.data;
   } catch (error) {
     return errorMessage<IReleaseQueueRequest>(error);
+    // return errorMessage<{ success: boolean }>(error);
   }
 };
 
@@ -77,35 +84,37 @@ export const apiGetCurrent = async () => {
 export const apiPostNext = async (body: INextQueueRequest) => {
   try {
     const res = await satellite.post<APIBaseResponse<INextQueueResponse>>(
-      `${API_BASE_PATH}/next`, body
+      `${API_BASE_PATH}/next`,
+      body
     );
     return res.data;
   } catch (error) {
     return errorMessage<INextQueueResponse>(error);
   }
-}
+};
 
 // `/skip` = post
 export const apiPostSkip = async (body: ISkipQueueRequest) => {
   try {
     const res = await satellite.post<APIBaseResponse<ISkipQueueResponse>>(
-      `${API_BASE_PATH}/skip`, body
+      `${API_BASE_PATH}/skip`,
+      body
     );
     return res.data;
-    
   } catch (error) {
     return errorMessage<ISkipQueueResponse>(error);
   }
-}
+};
 
 // `/reset` = post
 export const apiPostReset = async (body: IResetQueuesRequest) => {
   try {
     const res = await satellite.post<APIBaseResponse<IResetQueuesResponse>>(
-      `${API_BASE_PATH}/reset`, body
+      `${API_BASE_PATH}/reset`,
+      body
     );
     return res.data;
   } catch (error) {
     return errorMessage<IResetQueuesResponse>(error);
   }
-}
+};

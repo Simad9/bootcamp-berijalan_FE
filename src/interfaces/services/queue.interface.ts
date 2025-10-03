@@ -24,6 +24,9 @@ export interface IClaimQueueResponse {
   estimatedWaitTime: number;
   position: number;
   createdAt: string;
+  // --- PROPERTI YANG HILANG (Wajib Ditambahkan) ---
+  counterId: number;
+  counterName: string;
 }
 
 export interface IGetQueueMetricsResponse {

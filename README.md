@@ -12,7 +12,7 @@ Repo FE = [Menuju Repo Frontend](https://github.com/wicahma/counter-app)
 ### Catatan Saya : 
 Fitur yang diselesaikan (TO Do) : 
 - [x] Dashboard 
-- [ ] Ambil Antrian
+- [x] Ambil Antrian
 - [ ] Display Antiran
 - [ ] Cek Status
   - [ ] Lepas Antrian

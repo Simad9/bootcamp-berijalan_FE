@@ -1,25 +1,72 @@
 "use client";
 import { ICounter } from "@/interfaces/services/counter.interface";
-import { IQueue } from "@/interfaces/services/queue.interface";
+import { EQueueStatus } from "@/interfaces/services/queue.interface";
 import React from "react";
 import Button from "../atoms/Button";
 import Card from "../atoms/Card";
 import Select from "../atoms/Select";
 import CurrentQueueDisplay from "../molecules/CurrentQueueDisplay";
+import { useCounterAppStore } from "@/stores/global-states/counter/counter-app.store";
+import { useGetAllCounter } from "@/services/counter/wrapper.service";
+import { useNextQueue, useSkipQueue } from "@/services/queue/wrapper.service";
 
 interface CounterOperatorProps {
   className?: string;
 }
 
 const CounterOperator: React.FC<CounterOperatorProps> = ({ className }) => {
-  const selectedCounter: ICounter | null = null;
-  const currentQueue: IQueue | null = null;
-  const activeCounters: ICounter[] = [];
-  const handleCounterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {};
+  const { selectedCounter, currentQueue, setSelectedCounter, setCurrentQueue } =
+    useCounterAppStore();
+  const { data: counterList } = useGetAllCounter();
+  const { mutateAsync: nextQueue, isPending: isNextPending } = useNextQueue();
+  const { mutateAsync: skipQueue, isPending: isSkipPending } = useSkipQueue();
 
-  const handleNextQueue = () => {};
+  // const selectedCounter: ICounter | null = null;
+  // const currentQueue: IQueue | null = null;
+  const activeCounters: ICounter[] =
+    counterList?.data?.filter((c: ICounter) => c.isActive) ?? [];
 
-  const handleSkipQueue = () => {};
+  const handleCounterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedId = Number(e.target.value);
+
+    if (selectedId) {
+      const counter = activeCounters.find((c) => c.id === selectedId) ?? null;
+
+      setSelectedCounter(counter);
+
+      setCurrentQueue(null);
+    } else {
+      setSelectedCounter(null);
+      setCurrentQueue(null);
+    }
+  };
+
+  const handleNextQueue = async () => {
+    if (!selectedCounter?.id) return;
+    const res = await nextQueue({ counter_id: selectedCounter.id });
+    if (res.status && res.data?.queue) {
+      setCurrentQueue(res.data.queue);
+    } else {
+      setCurrentQueue(null);
+    }
+  };
+
+  const handleSkipQueue = async () => {
+    if (!selectedCounter?.id) return;
+    const res = await skipQueue({ counter_id: selectedCounter.id });
+
+    if (res.status && res.data?.nextQueue) {
+      setCurrentQueue(res.data.nextQueue);
+    } else {
+      setCurrentQueue(null);
+    }
+  };
+
+  const displayQueueNumber =
+    currentQueue?.queueNumber ?? (selectedCounter ? null : 0);
+  // const displayStatus = currentQueue?.status ?? "RELEASED";
+  const displayStatus: EQueueStatus = (currentQueue?.status ??
+    "RELEASED") as EQueueStatus;
 
   return (
     <div className={className}>
@@ -42,7 +89,7 @@ const CounterOperator: React.FC<CounterOperatorProps> = ({ className }) => {
               disabled: false,
             })),
           ]}
-          value={""}
+          value={selectedCounter?.id?.toString() ?? ""}
           onChange={handleCounterChange}
         />
       </Card>
@@ -50,9 +97,9 @@ const CounterOperator: React.FC<CounterOperatorProps> = ({ className }) => {
       {selectedCounter ? (
         <div className="space-y-6">
           <CurrentQueueDisplay
-            counterName={""}
-            queueNumber={1}
-            status={"CLAIMED"}
+            counterName={selectedCounter.name}
+            queueNumber={displayQueueNumber as number}
+            status={displayStatus}
           />
 
           <div className="flex gap-4">
@@ -62,8 +109,8 @@ const CounterOperator: React.FC<CounterOperatorProps> = ({ className }) => {
                 <span className="material-symbols-outlined">arrow_forward</span>
               }
               onClick={handleNextQueue}
-              isLoading={false}
-              disabled={false}
+              isLoading={isNextPending}
+              disabled={isNextPending}
             >
               Panggil Antrian Berikutnya
             </Button>
@@ -76,8 +123,8 @@ const CounterOperator: React.FC<CounterOperatorProps> = ({ className }) => {
                   <span className="material-symbols-outlined">skip_next</span>
                 }
                 onClick={handleSkipQueue}
-                isLoading={false}
-                disabled={false}
+                isLoading={isSkipPending}
+                disabled={isSkipPending}
               >
                 Lewati Antrian
               </Button>
