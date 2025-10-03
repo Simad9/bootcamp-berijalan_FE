@@ -9,7 +9,7 @@ import {
 } from "@/interfaces/services/counter.interface";
 import { errorMessage } from "@/utils/error.util";
 
-const API_BASE_PATH = "/api/v1/counter";
+const API_BASE_PATH = "/api/v1/counters";
 
 // GetAllCounter = get = /
 export const apiGetAllCounter = async () => {

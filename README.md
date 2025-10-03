@@ -18,10 +18,10 @@ Fitur yang diselesaikan (TO Do) :
   - [ ] Lepas Antrian
 - [ ] Operator Counter
   - [ ] Tampilin Counter by Id
-- [ ] Management Counter
-  - [ ] Tambah Counter
-  - [ ] Hapus Counter
-  - [ ] Edit Counter
-  - [ ] Tampilin Counter
+- [x] Management Counter
+  - [x] Tambah Counter
+  - [x] Hapus Counter
+  - [x] Edit Counter
+  - [x] Tampilin Counter
 
 Detail lainnya yang tersembunyi tidak tau. At least tugasnya itu guys.
